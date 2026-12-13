@@ -212,3 +212,13 @@ st.caption(
     "Open Prosthetics Engineering Toolkit | "
     "Open-source engineering project"
   )
+st.sidebar.markdown("---")
+st.sidebar.subheader("About")
+
+st.sidebar.write(
+    "Open Prosthetics Toolkit is an engineering "
+    "calculation tool designed for educational "
+    "and research purposes in Prosthetics and Orthotics."
+)
+
+st.sidebar.caption("Version 0.1.0")
