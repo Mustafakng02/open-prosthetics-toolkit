@@ -1,6 +1,6 @@
 
 import streamlit as st
-
+import matplotlib.pyplot as plt
 from main import calculate_joint_moment
 from forces import calculate_resultant_force
 from loading import calculate_load
@@ -172,7 +172,37 @@ elif tool == "2D Center of Pressure":
 
             st.success(f"CoP X: {cop_x:.4f} m")
             st.success(f"CoP Y: {cop_y:.4f} m")
+            fig, ax = plt.subplots(figsize=(8, 6))
 
+            x_values = [p[0] for p in positions]
+            y_values = [p[1] for p in positions]
+
+            ax.scatter(
+                x_values,
+                y_values,
+                label="Measurement Points",
+                marker="o",
+                s=80
+            )
+
+            ax.scatter(
+                cop_x,
+                cop_y,
+                label="Center of Pressure",
+                marker="*",
+                s=250
+            )
+
+            ax.set_xlabel("X Position (m)")
+            ax.set_ylabel("Y Position (m)")
+            ax.set_title("2D Center of Pressure Analysis")
+
+            ax.grid(True)
+            ax.legend()
+            ax.set_aspect("equal", adjustable="datalim")
+
+            st.pyplot(fig)
+            plt.close(fig)
         except ValueError as error:
             st.error(str(error))
 
