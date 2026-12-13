@@ -5,7 +5,7 @@ from main import calculate_joint_moment
 from forces import calculate_resultant_force
 from loading import calculate_load
 from cop import calculate_center_of_pressure
-
+from cop_2d import calculate_center_of_pressure_2d
 
 st.set_page_config(
     page_title="Open Prosthetics Toolkit",
@@ -28,7 +28,8 @@ tool = st.sidebar.selectbox(
         "Joint Moment",
         "Resultant Force",
         "Mechanical Pressure",
-        "Center of Pressure"
+        "Center of Pressure",
+        "2D Center of Pressure"
     ]
 )
 
@@ -118,6 +119,62 @@ elif tool == "Center of Pressure":
         except ValueError as error:
             st.error(str(error))
 
+
+elif tool == "2D Center of Pressure":
+    st.header("2D Center of Pressure Calculator")
+
+    count = st.number_input(
+        "Number of Measurement Points",
+        min_value=1,
+        max_value=20,
+        value=3,
+        key="cop2d_count"
+    )
+
+    forces = []
+    positions = []
+
+    for i in range(int(count)):
+        st.subheader(f"Measurement Point {i + 1}")
+
+        col1, col2, col3 = st.columns(3)
+
+        with col1:
+            forces.append(
+                st.number_input(
+                    "Force (N)",
+                    value=100.0,
+                    key=f"cop2d_f_{i}"
+                )
+            )
+
+        with col2:
+            x = st.number_input(
+                "X Position (m)",
+                value=0.02 * (i + 1),
+                key=f"cop2d_x_{i}"
+            )
+
+        with col3:
+            y = st.number_input(
+                "Y Position (m)",
+                value=0.01 * (i + 1),
+                key=f"cop2d_y_{i}"
+            )
+
+        positions.append((x, y))
+
+    if st.button("Calculate 2D CoP"):
+        try:
+            cop_x, cop_y = calculate_center_of_pressure_2d(
+                forces, positions
+            )
+
+            st.success(f"CoP X: {cop_x:.4f} m")
+            st.success(f"CoP Y: {cop_y:.4f} m")
+
+        except ValueError as error:
+            st.error(str(error))
 
 st.divider()
 
