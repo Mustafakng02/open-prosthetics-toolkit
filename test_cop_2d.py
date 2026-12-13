@@ -1,4 +1,3 @@
-
 import pytest
 from cop_2d import calculate_center_of_pressure_2d
 
@@ -57,4 +56,32 @@ def test_invalid_position_dimensions():
         calculate_center_of_pressure_2d(
             [100], [(0.02,)]
         )
-      
+
+
+def test_negative_force():
+    with pytest.raises(ValueError):
+        calculate_center_of_pressure_2d(
+            [-100, 200],
+            [(0.02, 0.01), (0.08, 0.07)]
+        )
+
+
+def test_non_numeric_force():
+    with pytest.raises(ValueError):
+        calculate_center_of_pressure_2d(
+            ["invalid"], [(0.02, 0.01)]
+        )
+
+
+def test_non_numeric_coordinate():
+    with pytest.raises(ValueError):
+        calculate_center_of_pressure_2d(
+            [100], [("invalid", 0.02)]
+        )
+
+
+def test_invalid_positions_type():
+    with pytest.raises(ValueError):
+        calculate_center_of_pressure_2d(
+            [100], [5]
+        )
